@@ -11,7 +11,7 @@ const projectRoot = process.env.ROYAL_CHINESE_PROJECT_ROOT
   ? path.resolve(process.env.ROYAL_CHINESE_PROJECT_ROOT)
   : path.resolve(__dirname, "..");
 
-const DEFAULT_TEMPLATE_VERSION = "6.4.3.1000";
+const DEFAULT_TEMPLATE_VERSION = "6.4.5.1000";
 const DEFAULT_APP_CANDIDATES = [
   "/Applications/Royal TSX.app",
   path.join(os.homedir(), "Applications", "Royal TSX.app"),
@@ -194,6 +194,21 @@ function backupIfExists(targetPath, backupRoot) {
   return true;
 }
 
+function signAppBundle(appPath) {
+  try {
+    execFileSync("/usr/bin/xattr", ["-cr", appPath], { stdio: "ignore" });
+    execFileSync("/usr/bin/codesign", ["--force", "--deep", "--sign", "-", appPath], {
+      stdio: "ignore",
+    });
+    execFileSync("/usr/bin/xattr", ["-cr", appPath], { stdio: "ignore" });
+    execFileSync("/usr/bin/codesign", ["--verify", "--deep", "--strict", appPath], {
+      stdio: "ignore",
+    });
+  } catch {
+    throw new Error("Failed to apply and verify the local code signature");
+  }
+}
+
 function main() {
   const options = parseArgs();
   const appPath = resolveAppPath(options.appPath);
@@ -236,6 +251,10 @@ function main() {
     }
   }
 
+  if (!options.dryRun) {
+    signAppBundle(appPath);
+  }
+
   console.log("\nRoyal TSX 汉化替换结果:");
   console.log(`- App 路径: ${appPath}`);
   console.log(`- 模板版本: ${options.templateVersion}`);
@@ -247,6 +266,7 @@ function main() {
   if (!options.dryRun) {
     console.log(`- 备份文件数: ${backedUpCount}`);
     console.log(`- 备份目录: ${backupRoot}`);
+    console.log("- 代码签名: 已完成本机 ad-hoc 重签名并校验");
 
     if (appBuildVersion && appBuildVersion !== options.templateVersion) {
       console.log(`- 提示: 当前 App 构建号为 ${appBuildVersion}，模板版本为 ${options.templateVersion}，请确认兼容性。`);
