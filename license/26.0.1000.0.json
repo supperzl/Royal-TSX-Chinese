@@ -1,0 +1,33 @@
+{
+  "version": "26.0.1000.0",
+  "shortVersion": "26.0",
+  "bundleIdentifier": "com.lemonmojo.RoyalTSX.App",
+  "license": {
+    "name": "cracked@macked.app",
+    "from": "2015-01-01",
+    "to": "2099-12-31",
+    "termination": "perpetual",
+    "type": "global",
+    "product": 1,
+    "quantity": 100
+  },
+  "artifacts": [
+    {
+      "path": "Contents/Resources/dotnet/osx-arm64/RoyalApps.Licensing.dll",
+      "originalSha256": "7df00f112ef914d721cd72e48fe978859894031a3684f97ff3cd61e3bcd9e694",
+      "patchedSha256": "c41715366c3d031834b916d1645240d3536e3a573a83c6d8910da01d922f38ba",
+      "note": "osx-x64/RoyalApps.Licensing.dll is a symlink to this file in 26.0.1000.0",
+      "patches": [
+        {
+          "offset": 1318,
+          "before": "ba0f02",
+          "after": "0a172a",
+          "description": "IssuerPublicKey.ValidateSignature: return true"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "ROYALAPPS_LICENSECHECK_URL": "about:blank"
+  }
+}

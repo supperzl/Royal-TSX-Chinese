@@ -11,7 +11,7 @@ const projectRoot = process.env.ROYAL_CHINESE_PROJECT_ROOT
   ? path.resolve(process.env.ROYAL_CHINESE_PROJECT_ROOT)
   : path.resolve(__dirname, "..");
 
-const DEFAULT_TEMPLATE_VERSION = "6.4.5.1000";
+const DEFAULT_TEMPLATE_VERSION = "26.0.1000.0";
 const DEFAULT_APP_CANDIDATES = [
   "/Applications/Royal TSX.app",
   path.join(os.homedir(), "Applications", "Royal TSX.app"),
@@ -197,7 +197,11 @@ function backupIfExists(targetPath, backupRoot) {
 function signAppBundle(appPath) {
   try {
     execFileSync("/usr/bin/xattr", ["-cr", appPath], { stdio: "ignore" });
-    execFileSync("/usr/bin/codesign", ["--force", "--deep", "--sign", "-", appPath], {
+    execFileSync("/usr/bin/codesign", [
+      "--force", "--deep", "--sign", "-",
+      "--preserve-metadata=entitlements,flags,runtime",
+      appPath,
+    ], {
       stdio: "ignore",
     });
     execFileSync("/usr/bin/xattr", ["-cr", appPath], { stdio: "ignore" });
