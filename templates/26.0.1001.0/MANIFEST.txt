@@ -1,0 +1,7 @@
+# Template Version: 26.0.1001.0
+# Generated: 2026-12-23 +0800
+
+52790ea70205ad1e6c6340d73644ddf7bfb738912bcf64c7c7030d6e434c6ce2  templates/26.0.1001.0/Contents/Resources/zh-Hans.lproj/Localizable.strings
+9f81dbafb184fba148b22baf483fdd0f01ccdc06d5df4f7d0587acb5092bb4da  templates/26.0.1001.0/Contents/Frameworks/RoyalTSXNativeUI.framework/Versions/A/Resources/PluginGallery/index.html
+c4044bfcc973c7ee1a4250cedf61570e4179ae5b59bd5f7d84d12c3f05086ad7  templates/26.0.1001.0/Contents/Frameworks/RoyalTSXNativeUI.framework/Versions/A/Resources/PluginGallery/js/language.js
+cc34f5b415f3d3590979caade423d4660c3c7187a7775b893b52936b909c688a  templates/26.0.1001.0/Contents/Frameworks/RoyalTSXNativeUI.framework/Versions/A/Resources/PluginGallery/js/language_zh.js

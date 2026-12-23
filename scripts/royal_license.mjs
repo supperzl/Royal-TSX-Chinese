@@ -11,7 +11,7 @@ const projectRoot = process.env.ROYAL_LICENSE_PROJECT_ROOT
   ? path.resolve(process.env.ROYAL_LICENSE_PROJECT_ROOT)
   : path.resolve(__dirname, "..");
 
-const DEFAULT_PATCH_VERSION = "26.0.1000.0";
+const DEFAULT_PATCH_VERSION = "26.0.1001.0";
 const DEFAULT_APP_CANDIDATES = [
   "/Applications/Royal TSX.app",
   path.join(os.homedir(), "Applications", "Royal TSX.app"),

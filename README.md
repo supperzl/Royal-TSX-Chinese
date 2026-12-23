@@ -1,10 +1,11 @@
 # Royal TSX 中文汉化脚本
 
-这个仓库用于直接汉化你本机已安装的 `Royal TSX.app`（不是源码编译），并提供 26.0.1000.0 的本地许可补丁。
+这个仓库用于直接汉化你本机已安装的 `Royal TSX.app`（不是源码编译），并提供 26.0.1001.0 的本地许可补丁。
 
 ## 适用版本
 
-- `Royal TSX 26.0.1000.0`（默认）
+- `Royal TSX 26.0.1001.0`（默认）
+- `Royal TSX 26.0.1000.0`
 - `Royal TSX 6.4.5.1000`
 - `Royal TSX 6.4.3.1000`
 - `Royal TSX 6.3.0.1000`
@@ -23,10 +24,12 @@
 ## 目录结构
 
 - `royal_chinese.sh`：汉化入口脚本（推荐）
-- `royal_license.sh`：26.0.1000.0 本地许可补丁入口脚本
+- `royal_license.sh`：26.0.1001.0 本地许可补丁入口脚本
 - `scripts/royal_chinese.mjs`：汉化主逻辑
 - `scripts/royal_license.mjs`：许可补丁主逻辑
-- `templates/26.0.1000.0/`：26.0.1000.0 汉化模板（默认）
+- `templates/26.0.1001.0/`：26.0.1001.0 汉化模板（默认）
+- `templates/26.0.1001.0/MANIFEST.txt`：26.0.1001.0 模板文件校验清单（sha256）
+- `templates/26.0.1000.0/`：26.0.1000.0 汉化模板
 - `templates/26.0.1000.0/MANIFEST.txt`：26.0.1000.0 模板文件校验清单（sha256）
 - `templates/6.4.5.1000/`：6.4.5.1000 汉化模板
 - `templates/6.4.5.1000/MANIFEST.txt`：6.4.5.1000 模板文件校验清单（sha256）
@@ -34,6 +37,7 @@
 - `templates/6.4.3.1000/MANIFEST.txt`：6.4.3.1000 模板文件校验清单（sha256）
 - `templates/6.3.0.1000/`：该版本的汉化模板文件
 - `templates/6.3.0.1000/MANIFEST.txt`：模板文件校验清单（sha256）
+- `license/26.0.1001.0.json`：26.0.1001.0 许可补丁规范
 - `license/26.0.1000.0.json`：26.0.1000.0 许可补丁规范
 - `backups/`：每次执行前自动备份
 
@@ -48,7 +52,7 @@
 - `Contents/Frameworks/RoyalTSXNativeUI.framework/Versions/A/Resources/PluginGallery/js/language.js`
 - `Contents/Frameworks/RoyalTSXNativeUI.framework/Versions/A/Resources/PluginGallery/js/language_zh.js`
 
-26.0.1000.0 的主界面字符串共有 2073 条，模板完整覆盖全部条目，并加入 `zh-Hans.lproj` 和 PluginGallery 的中文语言文件。
+26.0.1001.0 的主界面字符串共有 2064 条，模板完整覆盖全部条目，并加入 `zh-Hans.lproj` 和 PluginGallery 的中文语言文件。26.0.1001.0 与 26.0.1000.0 的界面字符串、PluginGallery 资源一致，因此模板复用同一份译文。
 
 ## 使用方法
 
@@ -82,9 +86,9 @@ chmod +x royal_chinese.sh royal_license.sh
 ./royal_chinese.sh --version 6.4.5.1000
 ```
 
-不指定 `--version` 时使用 26.0.1000.0；需要处理其他已支持版本时显式指定对应版本。
+不指定 `--version` 时使用 26.0.1001.0；需要处理其他已支持版本时显式指定对应版本。
 
-## 26.0.1000.0 本地许可补丁
+## 26.0.1001.0 本地许可补丁
 
 在退出 `Royal TSX` 后执行：
 
@@ -110,7 +114,7 @@ chmod +x royal_chinese.sh royal_license.sh
    `ROYALAPPS_LICENSECHECK_URL=about:blank`，让在线许可检查直接失败，避免本地许可被远端清空
 5. 对 App 做本机 ad-hoc 重签名并校验
 
-`--version` 默认值为 `26.0.1000.0`，对应规范文件 `license/26.0.1000.0.json`。补丁只适配这个构建；App 更新或重装后原始文件会恢复，需要重新处理或补充新的规范文件。
+`--version` 默认值为 `26.0.1001.0`，对应规范文件 `license/26.0.1001.0.json`。26.0.1001.0 的 `RoyalApps.Licensing.dll` 与 26.0.1000.0 完全相同，因此复用同一处校验补丁。补丁只适配对应构建；App 更新或重装后原始文件会恢复，需要重新处理或补充新的规范文件。
 
 许可补丁生成的 key 只有在应用了同一补丁的 App 上才会通过校验；未修改的原版 App 仍会按厂商 ECDSA 公钥校验签名。
 
@@ -142,7 +146,7 @@ sudo ./royal_license.sh
 
 ### 2) 版本不一致
 
-脚本会显示当前 App 构建号和模板/规范版本。26.0 许可补丁只支持构建 `26.0.1000.0`；汉化脚本若构建号不一致会给出提示，确认兼容性后再替换。
+脚本会显示当前 App 构建号和模板/规范版本。26.0 许可补丁目前支持构建 `26.0.1001.0`（默认）和 `26.0.1000.0`；汉化脚本若构建号不一致会给出提示，确认兼容性后再替换。
 
 ### 3) 应用正在运行
 
